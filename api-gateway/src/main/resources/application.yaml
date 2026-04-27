@@ -1,0 +1,62 @@
+spring:
+  application:
+    name: api-gateway
+    
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+            # Route for STAFF-SERVICE using Eureka service discovery
+            - id: staff-service-route
+              uri: lb://STAFF-SERVICE
+              predicates:
+                - Path=/staff-service/**
+              filters:
+                - StripPrefix=1
+
+            # Route for STUDENT-SERVICE
+            - id: student-service-route
+              uri: lb://STUDENT-SERVICE
+              predicates:
+                - Path=/student-service/**
+              filters:
+                - StripPrefix=1
+                - JwtValidation
+
+            # Route for ADMIN-SERVICE
+            - id: admin-service-route
+              uri: lb://ADMIN-SERVICE
+              predicates:
+                - Path=/admin-service/**
+              filters:
+                - StripPrefix=1
+
+            - id: another-service-route
+              uri: lb://STAFF-SERVICE
+              predicates:
+                - Path=/another-service/**
+              filters:
+                - StripPrefix=1
+
+            - id: one-more-service-routes
+              uri: lb://ADMIN-SERVICE
+              predicates:
+                - Path=/one-more-service/**
+              filters:
+                - StripPrefix=1
+
+            - id: more-service-rout
+              uri: lb://STUDENT-SERVICE
+              predicates:
+                - Path=/more-service/**
+              filters:
+                - StripPrefix=2
+
+server:
+  port: 8762
+
+auth_service_url: http://localhost:8624
+
+
+  
